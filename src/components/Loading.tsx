@@ -1,11 +1,11 @@
-import PropTypes from "prop-types";
-
 // sito components
 import SitoContainer from "sito-container";
 
-const Loading = (props) => {
-  const { visible } = props;
+interface LoadingProps {
+  visible: boolean;
+}
 
+const Loading = ({ visible }: LoadingProps) => {
   return (
     <SitoContainer
       justifyContent="center"
@@ -27,10 +27,6 @@ const Loading = (props) => {
       <i className="fa fa-refresh rotate" aria-hidden="true"></i>
     </SitoContainer>
   );
-};
-
-Loading.propTypes = {
-  visible: PropTypes.bool.isRequired,
 };
 
 export default Loading;

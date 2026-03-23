@@ -17,23 +17,34 @@ import {
   jsMoveUp,
   jsMoveRight,
   jsMoveLeft,
+  type Direction,
+  type Point,
 } from "../utils/move";
 
 const Game = () => {
   const [loading, setLoading] = useState(true);
-  const [fieldSize, setFieldSize] = useState(16);
-  const [canTurnBack, setCanTurnBack] = useState(false);
-  const [canMoveThroughEdge, setCanMoveThroughEdge] = useState(false);
-  const [fruitIncrease, setFruitIncrease] = useState(1);
-  const [field, setField] = useState([]);
+  const [fieldSize] = useState(16);
+  const [canTurnBack] = useState(false);
+  const [canMoveThroughEdge] = useState(false);
+  const [fruitIncrease] = useState(1);
+  const [field, setField] = useState<number[]>([]);
   const [canMove, setCanMove] = useState(true);
   const [pause, setPause] = useState(false);
 
-  const [sidebar, setSidebar] = useState(false);
+  const [, setSidebar] = useState(false);
 
-  const [direction, setDirection] = useState(DirectionEnum.Down);
-  const [snake, setSnake] = useState([]);
-  const [fruit, setFruit] = useState({ y: 3, x: 3 });
+  const [direction, setDirection] = useState<Direction>(DirectionEnum.Down);
+  const [snake, setSnake] = useState<Point[]>([]);
+  const [fruit, setFruit] = useState<Point>({ y: 3, x: 3 });
+
+  const isBody = (y: number, x: number) => {
+    const body = snake.filter((item, i) => {
+      if (item.y === y && item.x === x && i !== 0) return item;
+      return null;
+    });
+    if (body.length) return true;
+    return false;
+  };
 
   const generateFruit = () => {
     const reducedFieldSize = fieldSize - 3;
@@ -51,9 +62,9 @@ const Game = () => {
   };
 
   const increaseSnake = () => {
-    const newHeads = [];
+    const newHeads: Point[] = [];
     for (let i = 0; i < fruitIncrease; i += 1) {
-      const newHead = {};
+      const newHead: Point = { y: 0, x: 0 };
       switch (direction) {
         case DirectionEnum.Up:
           newHead.y = snake[0].y - (i + 1);
@@ -79,7 +90,7 @@ const Game = () => {
 
   const init = useCallback(() => {
     setLoading(true);
-    const newField = [];
+    const newField: number[] = [];
     setCanMove(true);
     for (let i = 0; i < fieldSize; i += 1) newField.push(0);
     setField(newField);
@@ -87,19 +98,6 @@ const Game = () => {
       { y: fieldSize / 2, x: fieldSize / 2 },
       { y: fieldSize / 2 - 1, x: fieldSize / 2 },
     ]);
-    /* setSnake([
-      { y: fieldSize / 2, x: fieldSize / 2 },
-      { y: fieldSize / 2 - 1, x: fieldSize / 2 },
-      { y: fieldSize / 2 - 1, x: fieldSize / 2 + 1 },
-      { y: fieldSize / 2 - 1, x: fieldSize / 2 + 2 },
-      { y: fieldSize / 2, x: fieldSize / 2 + 2 },
-      { y: fieldSize / 2, x: fieldSize / 2 + 3 },
-      { y: fieldSize / 2, x: fieldSize / 2 + 4 },
-      { y: fieldSize / 2 - 1, x: fieldSize / 2 + 4 },
-      { y: fieldSize / 2 - 2, x: fieldSize / 2 + 4 },
-      { y: fieldSize / 2 - 3, x: fieldSize / 2 + 4 },
-      { y: fieldSize / 2 - 3, x: fieldSize / 2 + 3 },
-    ]); */
     generateFruit();
     setLoading(false);
   }, [fieldSize]);
@@ -108,84 +106,15 @@ const Game = () => {
     init();
   }, [fieldSize, init]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (canMove && !pause)
-        if (snake.length)
-          switch (direction) {
-            case DirectionEnum.Up:
-              return moveUp();
-            case DirectionEnum.Right:
-              return moveRight();
-            case DirectionEnum.Left:
-              return moveLeft();
-            default:
-              return moveDown();
-          }
-    }, 500);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [pause, canMove, snake, direction]);
+  const isHeadOnFruit = () => fruit.y === snake[0].y && fruit.x === snake[0].x;
 
-  useEffect(() => {
-    if (snake.length && isHeadOnFruit()) {
-      increaseSnake();
-      generateFruit();
-    } else if (snake.length && isHeadOnBody()) setCanMove(false);
-    else if (snake.length && isHeadOnEdge() && !canMoveThroughEdge)
-      setCanMove(false);
-  }, [snake]);
+  const isHeadOnBody = () => isBody(snake[0].y, snake[0].x);
 
-  const keyHandlers = useCallback(
-    (e) => {
-      if (canMove && !pause) {
-        if (e.key === "ArrowLeft" || e.key === "A" || e.key === "a") {
-          if (
-            (canTurnBack && direction === DirectionEnum.Right) ||
-            direction !== DirectionEnum.Right
-          )
-            setDirection(DirectionEnum.Left);
-        } else if (e.key === "ArrowUp" || e.key === "W" || e.key === "w") {
-          if (
-            (canTurnBack && direction === DirectionEnum.Down) ||
-            direction !== DirectionEnum.Down
-          )
-            setDirection(DirectionEnum.Up);
-        } else if (e.key === "ArrowRight" || e.key === "D" || e.key === "d") {
-          if (
-            (canTurnBack && direction === DirectionEnum.Left) ||
-            direction !== DirectionEnum.Left
-          )
-            setDirection(DirectionEnum.Right);
-        } else if (e.key === "ArrowDown" || e.key === "S" || e.key === "s") {
-          if (
-            (canTurnBack && direction === DirectionEnum.Up) ||
-            direction !== DirectionEnum.Up
-          )
-            setDirection(DirectionEnum.Down);
-        }
-      }
-    },
-    [canMove, canTurnBack, direction, setDirection],
-  );
-
-  useEffect(() => {
-    window.addEventListener("keydown", keyHandlers);
-    return () => {
-      window.removeEventListener("keydown", keyHandlers);
-    };
-  }, [keyHandlers]);
-
-  const cell = {
-    width: "30px",
-    height: "30px",
-    background: "#222333",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    margin: "1px",
-  };
+  const isHeadOnEdge = () =>
+    snake[0].y < 0 ||
+    snake[0].y === fieldSize ||
+    snake[0].x < 0 ||
+    snake[0].x === fieldSize;
 
   // movement
   const moveDown = () => {
@@ -232,28 +161,88 @@ const Game = () => {
     }
   };
 
-  const isHead = (y, x) => snake[0].y === y && snake[0].x === x;
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (canMove && !pause)
+        if (snake.length)
+          switch (direction) {
+            case DirectionEnum.Up:
+              return moveUp();
+            case DirectionEnum.Right:
+              return moveRight();
+            case DirectionEnum.Left:
+              return moveLeft();
+            default:
+              return moveDown();
+          }
+    }, 500);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [pause, canMove, snake, direction]);
 
-  const isHeadOnFruit = () => fruit.y === snake[0].y && fruit.x === snake[0].x;
+  useEffect(() => {
+    if (snake.length && isHeadOnFruit()) {
+      increaseSnake();
+      generateFruit();
+    } else if (snake.length && isHeadOnBody()) setCanMove(false);
+    else if (snake.length && isHeadOnEdge() && !canMoveThroughEdge)
+      setCanMove(false);
+  }, [snake]);
 
-  const isHeadOnBody = () => isBody(snake[0].y, snake[0].x);
+  const keyHandlers = useCallback(
+    (e: KeyboardEvent | { key: string }) => {
+      if (canMove && !pause) {
+        if (e.key === "ArrowLeft" || e.key === "A" || e.key === "a") {
+          if (
+            (canTurnBack && direction === DirectionEnum.Right) ||
+            direction !== DirectionEnum.Right
+          )
+            setDirection(DirectionEnum.Left);
+        } else if (e.key === "ArrowUp" || e.key === "W" || e.key === "w") {
+          if (
+            (canTurnBack && direction === DirectionEnum.Down) ||
+            direction !== DirectionEnum.Down
+          )
+            setDirection(DirectionEnum.Up);
+        } else if (e.key === "ArrowRight" || e.key === "D" || e.key === "d") {
+          if (
+            (canTurnBack && direction === DirectionEnum.Left) ||
+            direction !== DirectionEnum.Left
+          )
+            setDirection(DirectionEnum.Right);
+        } else if (e.key === "ArrowDown" || e.key === "S" || e.key === "s") {
+          if (
+            (canTurnBack && direction === DirectionEnum.Up) ||
+            direction !== DirectionEnum.Up
+          )
+            setDirection(DirectionEnum.Down);
+        }
+      }
+    },
+    [canMove, canTurnBack, direction, setDirection, pause],
+  );
 
-  const isHeadOnEdge = () =>
-    snake[0].y < 0 ||
-    snake[0].y === fieldSize ||
-    snake[0].x < 0 ||
-    snake[0].x === fieldSize;
+  useEffect(() => {
+    window.addEventListener("keydown", keyHandlers);
+    return () => {
+      window.removeEventListener("keydown", keyHandlers);
+    };
+  }, [keyHandlers]);
 
-  const isFruit = (y, x) => fruit.y === y && fruit.x === x;
-
-  const isBody = (y, x) => {
-    const body = snake.filter((item, i) => {
-      if (item.y === y && item.x === x && i !== 0) return item;
-      return null;
-    });
-    if (body.length) return true;
-    return false;
+  const cell = {
+    width: "30px",
+    height: "30px",
+    background: "#222333",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    margin: "1px",
   };
+
+  const isHead = (y: number, x: number) => snake[0].y === y && snake[0].x === x;
+
+  const isFruit = (y: number, x: number) => fruit.y === y && fruit.x === x;
 
   const rotateByDirection = () => {
     switch (direction) {
@@ -274,9 +263,9 @@ const Game = () => {
       <Dead visible={!canMove} onRetry={() => init()} />
       <header className="App-header">
         {snake.length &&
-          field.map((item, i) => (
+          field.map((_item, i) => (
             <SitoContainer key={i}>
-              {field.map((jtem, j) => (
+              {field.map((_jtem, j) => (
                 <SitoContainer key={j} sx={cell}>
                   {isHead(i, j) && (
                     <div className={`snake-head ${rotateByDirection()}`} />

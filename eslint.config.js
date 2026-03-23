@@ -3,20 +3,19 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import react from "eslint-plugin-react";
+import tseslint from "typescript-eslint";
 import prettierConfig from "eslint-config-prettier";
 
-export default [
+export default tseslint.config(
   { ignores: ["dist"] },
   {
-    files: ["**/*.{js,jsx}"],
-    ...js.configs.recommended,
+    files: ["**/*.{ts,tsx}"],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
       parserOptions: {
-        ecmaVersion: "latest",
         ecmaFeatures: { jsx: true },
-        sourceType: "module",
       },
     },
     plugins: {
@@ -32,11 +31,10 @@ export default [
         "warn",
         { allowConstantExport: true },
       ],
-      "react/prop-types": "warn",
     },
     settings: {
       react: { version: "detect" },
     },
   },
   prettierConfig,
-];
+);

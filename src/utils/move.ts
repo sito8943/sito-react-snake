@@ -3,12 +3,19 @@ export const DirectionEnum = {
   Right: 2,
   Down: 3,
   Left: 4,
-};
+} as const;
 
-export const jsMoveDown = (snake, direction) => {
+export type Direction = (typeof DirectionEnum)[keyof typeof DirectionEnum];
+
+export interface Point {
+  y: number;
+  x: number;
+}
+
+export const jsMoveDown = (snake: Point[], direction: Direction): Point[] => {
   const cloneSnake = direction === DirectionEnum.Up ? snake.reverse() : snake;
-  const newSnake = [];
-  let lastXY = {};
+  const newSnake: Point[] = [];
+  let lastXY: Point = { y: 0, x: 0 };
   for (let i = 0; i < cloneSnake.length; i += 1) {
     const newItem = { ...cloneSnake[i] };
     if (i !== 0) {
@@ -27,10 +34,10 @@ export const jsMoveDown = (snake, direction) => {
   return newSnake;
 };
 
-export const jsMoveUp = (snake, direction) => {
+export const jsMoveUp = (snake: Point[], direction: Direction): Point[] => {
   const cloneSnake = direction === DirectionEnum.Down ? snake.reverse() : snake;
-  const newSnake = [];
-  let lastXY = {};
+  const newSnake: Point[] = [];
+  let lastXY: Point = { y: 0, x: 0 };
   for (let i = 0; i < cloneSnake.length; i += 1) {
     const newItem = { ...cloneSnake[i] };
     if (i !== 0) {
@@ -49,10 +56,10 @@ export const jsMoveUp = (snake, direction) => {
   return newSnake;
 };
 
-export const jsMoveRight = (snake, direction) => {
+export const jsMoveRight = (snake: Point[], direction: Direction): Point[] => {
   const cloneSnake = direction === DirectionEnum.Left ? snake.reverse() : snake;
-  const newSnake = [];
-  let lastXY = {};
+  const newSnake: Point[] = [];
+  let lastXY: Point = { y: 0, x: 0 };
   for (let i = 0; i < cloneSnake.length; i += 1) {
     const newItem = { ...cloneSnake[i] };
     if (i !== 0) {
@@ -71,11 +78,11 @@ export const jsMoveRight = (snake, direction) => {
   return newSnake;
 };
 
-export const jsMoveLeft = (snake, direction) => {
+export const jsMoveLeft = (snake: Point[], direction: Direction): Point[] => {
   const cloneSnake =
     direction === DirectionEnum.Right ? snake.reverse() : snake;
-  const newSnake = [];
-  let lastXY = {};
+  const newSnake: Point[] = [];
+  let lastXY: Point = { y: 0, x: 0 };
   for (let i = 0; i < cloneSnake.length; i += 1) {
     const newItem = { ...cloneSnake[i] };
     if (i !== 0) {
