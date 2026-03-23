@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useCallback, useEffect } from "react";
 
@@ -168,7 +167,7 @@ const Game = () => {
         }
       }
     },
-    [canMove, canTurnBack, direction, setDirection]
+    [canMove, canTurnBack, direction, setDirection],
   );
 
   useEffect(() => {

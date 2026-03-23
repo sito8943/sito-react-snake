@@ -20,7 +20,7 @@ Is the react version for snake
 ### Future versions
 
 - Sidebar for custom the game style as:
-    - Snake speed
-    - Snake style (color and shape)
-    - Fruit style (color and shape)
-    - Game rules (fruit increase point, can pass through walls, can turn back, etc)
+  - Snake speed
+  - Snake style (color and shape)
+  - Fruit style (color and shape)
+  - Game rules (fruit increase point, can pass through walls, can turn back, etc)
