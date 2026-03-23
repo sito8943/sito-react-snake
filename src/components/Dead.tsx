@@ -1,12 +1,14 @@
-import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 
 // sito components
 import SitoContainer from "sito-container";
 
-const Dead = (props) => {
-  const { visible, onRetry } = props;
+interface DeadProps {
+  visible: boolean;
+  onRetry: () => void;
+}
 
+const Dead = ({ visible, onRetry }: DeadProps) => {
   const { t } = useTranslation();
 
   return (
@@ -35,11 +37,6 @@ const Dead = (props) => {
       </button>
     </SitoContainer>
   );
-};
-
-Dead.propTypes = {
-  visible: PropTypes.bool.isRequired,
-  onRetry: PropTypes.func.isRequired,
 };
 
 export default Dead;

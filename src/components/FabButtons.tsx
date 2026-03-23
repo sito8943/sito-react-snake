@@ -1,13 +1,14 @@
 import { useState } from "react";
 
-import PropTypes from "prop-types";
-
 // sito components
 import SitoContainer from "sito-container";
 
-const FabButtons = (props) => {
-  const { onPause, onSidebarOpen } = props;
+interface FabButtonsProps {
+  onPause: () => void;
+  onSidebarOpen: () => void;
+}
 
+const FabButtons = ({ onPause, onSidebarOpen }: FabButtonsProps) => {
   const [pause, setPause] = useState(false);
 
   return (
@@ -32,11 +33,6 @@ const FabButtons = (props) => {
       ></i>
     </SitoContainer>
   );
-};
-
-FabButtons.propTypes = {
-  onPause: PropTypes.func.isRequired,
-  onSidebarOpen: PropTypes.func.isRequired,
 };
 
 export default FabButtons;

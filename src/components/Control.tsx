@@ -1,11 +1,14 @@
-import PropTypes from "prop-types";
-
 // sito components
 import SitoContainer from "sito-container";
 
-const Control = (props) => {
-  const { onLeft, onRight, onUp, onDown } = props;
+interface ControlProps {
+  onLeft: () => void;
+  onRight: () => void;
+  onUp: () => void;
+  onDown: () => void;
+}
 
+const Control = ({ onLeft, onRight, onUp, onDown }: ControlProps) => {
   return (
     <SitoContainer
       flexDirection="column"
@@ -45,13 +48,6 @@ const Control = (props) => {
       </SitoContainer>
     </SitoContainer>
   );
-};
-
-Control.propTypes = {
-  onUp: PropTypes.func.isRequired,
-  onDown: PropTypes.func.isRequired,
-  onLeft: PropTypes.func.isRequired,
-  onRight: PropTypes.func.isRequired,
 };
 
 export default Control;

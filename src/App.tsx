@@ -12,8 +12,8 @@ import "./App.css";
 const App = () => (
   <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
-      <Route exact path="/" element={<Home />} />
-      <Route exact path="/game" element={<Game />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/game" element={<Game />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   </BrowserRouter>
