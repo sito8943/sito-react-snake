@@ -10,7 +10,7 @@ import NotFound from "./views/NotFound";
 import "./App.css";
 
 const App = () => (
-  <BrowserRouter basename={process.env.PUBLIC_URL}>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
       <Route exact path="/" element={<Home />} />
       <Route exact path="/game" element={<Game />} />
