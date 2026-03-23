@@ -5,8 +5,10 @@
   "homepage": "https://sitonumbis.github.io/sito-react-snake",
   "type": "module",
   "dependencies": {
+    "i18next": "^25.10.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-i18next": "^16.6.2",
     "react-router-dom": "^6.3.0",
     "sito-container": "^0.2.21"
   },

@@ -7,14 +7,12 @@ import App from "./App";
 // styles
 import "./index.css";
 
-// contexts
-import { LanguageProvider } from "./contexts/LanguageProvider";
+// i18n
+import "./i18n";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
+    <App />
   </React.StrictMode>
 );

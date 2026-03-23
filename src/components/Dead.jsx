@@ -1,15 +1,13 @@
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 
 // sito components
 import SitoContainer from "sito-container";
 
-// contexts
-import { useLanguage } from "../contexts/LanguageProvider";
-
 const Dead = (props) => {
   const { visible, onRetry } = props;
 
-  const { languageState } = useLanguage();
+  const { t } = useTranslation();
 
   return (
     <SitoContainer
@@ -30,10 +28,10 @@ const Dead = (props) => {
         fontSize: "35px",
       }}
     >
-      <h2 className="no-margin red">{languageState.texts.Dead.Title}</h2>
-      <p className="no-margin">{languageState.texts.Dead.Description}</p>
+      <h2 className="no-margin red">{t("Dead.Title")}</h2>
+      <p className="no-margin">{t("Dead.Description")}</p>
       <button className="button" onClick={onRetry}>
-        {languageState.texts.Dead.Retry}
+        {t("Dead.Retry")}
       </button>
     </SitoContainer>
   );
